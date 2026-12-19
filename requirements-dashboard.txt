@@ -1,0 +1,6 @@
+streamlit>=1.50
+plotly>=5.20
+pandas>=2.2
+numpy>=1.26
+sqlalchemy>=2.0
+psycopg[binary]>=3.1

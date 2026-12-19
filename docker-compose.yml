@@ -1,0 +1,47 @@
+name: fraud-detection
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: fraud
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/work/sql:ro
+      - ./data:/work/data:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d fraud"]
+      interval: 5s
+      retries: 10
+
+  dashboard:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:dev@db:5432/fraud
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:dev@db:5432/fraud
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+

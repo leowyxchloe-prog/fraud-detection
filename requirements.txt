@@ -1,0 +1,15 @@
+sqlalchemy>=2.0
+psycopg[binary]>=3.1
+python-dotenv>=1.0
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+lightgbm>=4.3
+xgboost 
+torch>=2.2
+streamlit>=1.35
+plotly>=5.20
+jupyter>=1.0
+matplotlib>=3.8
+pytest>=8.0
+sequences
